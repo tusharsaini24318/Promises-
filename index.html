@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anvii 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ffe0ec,#f3e8ff,#e0f7fa);
+color:#444;
+}
+
+.page{
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+position:absolute;
+top:0;
+left:0;
+transition:0.8s ease;
+}
+
+.hidden{
+transform:translateX(100%);
+opacity:0;
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:40px;
+margin-bottom:20px;
+color:#ff4d88;
+}
+
+p{
+max-width:650px;
+font-size:17px;
+line-height:1.7;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:25px;
+background:#ff85a2;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff5c8a;
+transform:scale(1.05);
+}
+
+/* GAME */
+.game-box{
+display:grid;
+grid-template-columns:repeat(4,80px);
+grid-gap:15px;
+margin-top:25px;
+}
+
+.card{
+width:80px;
+height:80px;
+background:#fff0f6;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.matched{
+background:#ffc2d1;
+pointer-events:none;
+}
+
+.unlock-text{
+font-weight:600;
+margin-top:10px;
+color:#ff4d88;
+}
+
+/* FINAL PAGE FIX */
+#page3{
+overflow-y:auto;
+justify-content:flex-start;
+padding-top:60px;
+padding-bottom:60px;
+}
+
+#page3 p{
+max-width:750px;
+margin:auto;
+}
+
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" autoplay loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h1>Happy Promise Day 🌷</h1>
+<p>
+Today isn’t about dramatic promises or perfect words.  
+It’s about choosing someone calmly, softly, and sincerely.  
+
+I promise to be gentle with your heart.  
+I promise to understand before reacting.  
+I promise to support your growth even when it feels hard.  
+I promise to never dim your light just to make myself comfortable.  
+And most importantly, I promise to remind you that you are enough — exactly as you are.  
+
+No pressure. No conditions. Just care, respect, and consistency.
+</p>
+<button onclick="nextPage(1)">Next ➜</button>
+</div>
+
+<!-- PAGE 2 GAME -->
+<div class="page hidden" id="page2">
+<h1>Little Heart Game 💖</h1>
+<div class="unlock-text">Complete this to unlock the next page ✨</div>
+<div class="game-box" id="game"></div>
+</div>
+
+<!-- PAGE 3 FINAL MESSAGE -->
+<div class="page hidden" id="page3">
+<h1>For You ✨</h1>
+<p>
+Hie Anvii!!  
+A small message for you ahead.  
+
+There is no intention behind this; I'm just telling you because I felt like saying it ☺️  
+You are doing great, and it can be seen how much you are trying to make yourself better even if it's inconvenient for you 🥺.  
+You deserve everything good, babuu, literally every single thing you wish for is supposed to be there for you. Your dreams are valid and valuable, and there is nothing wrong in expecting better things in life.  
+
+I hope I am doing my part well to make you realise how precious you actually are and how truly worthy you are of love 🌷. I'm sorry that you have to handle me even if I'm doing no good in your day and making it even more stressful. You have full freedom to suit yourself as you please to make yourself happy.  
+
+I just want to see you happy, that's all.  
+Your existence is precious, so are you and your thoughts and everything about you. You are beautiful and charming in your own way. You don't have to compromise yourself in any condition, not with others and not with me too. You should ask for what you need and tell if you are not feeling well.  
+
+I wish whatever happens brings more light into your life. You get to make more genuine friends and enjoy your life to the fullest. You are in no comparison with anyone, betuu. You are absolutely what a person can ask for, a true gem found by pure luck. It's a loss for those who couldn't find the worth of having you in their life, but I know and I believe that you are the most reliable and adorable person I know. You are special ✨ veryy special 🎀...  
+
+Have a great life ahead. I hope you do well in your future and become a reason of happiness and stability for others 💫.  
+May people find your true worth and admire you like you deserve 👑.  
+
+Really sorry for ruining your day today. I felt like I made you feel bad. I'm sorry that I couldn't make you feel better.  
+Wishing you the very best from my side, and I'll try to be a better person and a reason for you to take some time out of your life and enjoy with me.  
+
+You are very important, you matter, and I adore you so much 💗.
+</p>
+</div>
+
+<script>
+function nextPage(num){
+document.getElementById("page"+num).classList.add("hidden");
+document.getElementById("page"+(num+1)).classList.remove("hidden");
+}
+
+/* GAME */
+const emojis = ["💖","🌸","✨","💫","🌷","💗","🎀","💕"];
+let cards = [...emojis,...emojis];
+cards.sort(()=>0.5 - Math.random());
+
+let first=null;
+let second=null;
+let lock=false;
+let matchedCount=0;
+
+const game = document.getElementById("game");
+
+cards.forEach(emoji=>{
+let div=document.createElement("div");
+div.classList.add("card");
+div.innerHTML="?";
+div.dataset.emoji=emoji;
+
+div.onclick=function(){
+if(lock || div.classList.contains("matched")) return;
+
+div.innerHTML=emoji;
+
+if(!first){
+first=div;
+}else{
+second=div;
+lock=true;
+
+if(first.dataset.emoji===second.dataset.emoji){
+first.classList.add("matched");
+second.classList.add("matched");
+matchedCount++;
+reset();
+
+if(matchedCount===8){
+setTimeout(()=>nextPage(2),700);
+}
+}else{
+setTimeout(()=>{
+first.innerHTML="?";
+second.innerHTML="?";
+reset();
+},700);
+}
+}
+}
+
+game.appendChild(div);
+});
+
+function reset(){
+[first,second,lock]=[null,null,false];
+}
+
+/* Mobile autoplay fix */
+document.addEventListener("click",()=>{
+document.getElementById("bgMusic").play();
+});
+</script>
+
+</body>
+</html>
